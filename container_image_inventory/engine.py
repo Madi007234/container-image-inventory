@@ -24,4 +24,4 @@ def analyze(data):
         if len(versions[row["image"]])>1:row["flags"].append("multiple versions in inventory")
         row["flags"]="; ".join(row["flags"]) or "none"
     count=sum(r["flags"]!="none" for r in rows)
-    return {"summary":"Local image inventory policy review, not a vulnerability scan.","rows":rows,"metrics":{"services":len(rows),"pinned":sum(r["digest_pinned"] for r in rows),"actionable":count},"actionable":count}
+    return {"summary":"Local image inventory policy review, not a vulnerability scan.","rows":rows,"metrics":{"unpinned_images":len({row["image"] for row in rows if not row["digest_pinned"]}),"services":len(rows),"pinned":sum(r["digest_pinned"] for r in rows),"actionable":count},"actionable":count}

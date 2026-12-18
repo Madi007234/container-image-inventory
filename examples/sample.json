@@ -1,0 +1,19 @@
+{
+  "services": [
+    {
+      "name": "api",
+      "image": "registry.example.test/platform/api:1.4.0",
+      "owner": "platform"
+    },
+    {
+      "name": "worker",
+      "image": "registry.example.test/platform/api:latest",
+      "owner": "platform"
+    },
+    {
+      "name": "cache",
+      "image": "redis:7.2",
+      "owner": ""
+    }
+  ]
+}
